@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Vote en ligne</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .container {
+      background: white;
+      color: black;
+      padding: 20px;
+      margin: 20px auto;
+      width: 320px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    input {
+      padding: 10px;
+      width: 65%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin: 5px;
+      cursor: pointer;
+      background: #667eea;
+      color: white;
+    }
+
+    button:hover {
+      background: #5563c1;
+    }
+
+    .candidate {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      background: #f1f1f1;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .votes {
+      font-weight: bold;
+    }
+
+    .top {
+      background: gold !important;
+    }
+
+    .reset {
+      background: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🗳️ Système de Vote</h1>
+
+  <div class="container">
+    <input type="text" id="name" placeholder="Nom du candidat">
+    <button onclick="addCandidate()">Ajouter</button>
+
+    <div id="list"></div>
+
+    <button class="reset" onclick="resetVotes()">Réinitialiser</button>
+  </div>
+
+  <script>
+    let candidates = [];
+
+    function addCandidate() {
+      let name = document.getElementById("name").value;
+      if (name === "") return;
+
+      candidates.push({ name: name, votes: 0 });
+      document.getElementById("name").value = "";
+      display();
+    }
+
+    function vote(index) {
+      candidates[index].votes++;
+      display();
+    }
+
+    function resetVotes() {
+      candidates = [];
+      display();
+    }
+
+    function display() {
+      let list = document.getElementById("list");
+      list.innerHTML = "";
+
+      let sorted = [...candidates].sort((a, b) => b.votes - a.votes);
+
+      for (let i = 0; i < sorted.length; i++) {
+        let candidate = sorted[i];
+        let div = document.createElement("div");
+        div.className = "candidate";
+        if (i === 0 && candidate.votes > 0) div.classList.add("top");
+
+        div.innerHTML = `
+          <span>${candidate.name}</span>
+          <span class="votes">${candidate.votes} voix</span>
+          <button onclick="vote(${candidates.indexOf(candidate)})">Voter</button>
+        `;
+        list.appendChild(div);
+      }
+    }
+  </script>
+
+</body>
+</html>
